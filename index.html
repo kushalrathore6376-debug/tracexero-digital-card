@@ -73,7 +73,6 @@ const vcard = [
 ].join("\r\n");
 $("save").href = URL.createObjectURL(new Blob([vcard],{type:"text/vcard;charset=utf-8"}));
 $("save").download = person.slug + "-tracexero.vcf";
-$("directory").innerHTML = DATA.people.map(p => `<a href="?person=${encodeURIComponent(p.slug)}">${p.name.split(" ")[0]}</a>`).join("");
-document.title = person.name + " | TraceXero";
+
 </script>
 </body></html>
