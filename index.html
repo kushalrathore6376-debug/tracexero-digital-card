@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#145b3c">
+<title>TraceXero | Digital Visiting Card</title>
+<style>
+:root{--green:#176b43;--deep:#123b2b;--orange:#e56b22;--muted:#68766f;--line:#e5ece7;--paper:#f3f7f3}
+*{box-sizing:border-box}body{margin:0;padding:24px 14px 34px;background:var(--paper);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#18251e}
+.wrap{max-width:480px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 18px 55px rgba(16,45,37,.10)}
+.accent{height:9px;background:linear-gradient(90deg,var(--orange) 0 35%,var(--green) 35% 100%)}
+.brand{text-align:center;padding:22px 24px 6px}.logo{width:190px;height:190px;object-fit:contain;display:block;margin:0 auto 2px}
+.brandname{font-size:23px;font-weight:800;letter-spacing:.035em}.brandname span{color:var(--green)}.tag{font-size:10px;letter-spacing:.23em;color:#77837b;margin-top:2px}
+.profile{text-align:center;padding:17px 25px 22px}h1{font-size:clamp(22px,6vw,27px);line-height:1.15;margin:0 0 8px;letter-spacing:-.025em}.role{font-size:14px;font-weight:700;color:var(--green)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:21px}.action{border:1px solid var(--line);border-radius:13px;padding:13px 8px;text-decoration:none;color:var(--deep);font-weight:700;font-size:14px;background:#fff}.action.primary{background:var(--deep);color:#fff;border-color:var(--deep)}
+.details{padding:0 24px 22px}.item{display:flex;gap:13px;align-items:flex-start;border-top:1px solid var(--line);padding:14px 0}.ico{width:35px;height:35px;flex:0 0 35px;border-radius:11px;background:#edf5ef;display:grid;place-items:center;color:var(--green);font-size:17px}.label{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin-bottom:4px}.value{font-size:14px;line-height:1.5;overflow-wrap:anywhere}.value a{color:inherit;text-decoration:none}
+.save{display:block;text-align:center;margin:2px 24px 23px;padding:14px;border-radius:13px;background:#176b43;color:white;text-decoration:none;font-size:14px;font-weight:750}
+.foot{text-align:center;color:#849088;font-size:11px;margin-top:16px}.directory{margin:0 auto 16px;display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.directory a{font-size:12px;color:var(--green);text-decoration:none;border:1px solid #d9e6dc;background:white;padding:7px 10px;border-radius:30px}
+@media(max-width:380px){.logo{width:160px;height:160px}.details{padding-left:19px;padding-right:19px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="directory" id="directory" aria-label="TraceXero team cards"></nav>
+<section class="card">
+<div class="accent"></div>
+<div class="brand">
+<img class="logo" src="./logo.png" alt="TraceXero logo">
+<div class="brandname">TRACE<span>XERO</span></div>
+<div class="tag">POLLUTANT TO COMMODITY</div>
+</div>
+<div class="profile">
+<h1 id="name"></h1><div class="role" id="role"></div>
+<div class="actions">
+<a class="action primary" id="call" href="#">☎ &nbsp;Call</a>
+<a class="action" id="whatsapp" href="#" target="_blank" rel="noopener">◉ &nbsp;WhatsApp</a>
+<a class="action" id="emailBtn" href="#">✉ &nbsp;Email</a>
+<a class="action" href="https://www.tracexero.com" target="_blank" rel="noopener">↗ &nbsp;Website</a>
+</div>
+</div>
+<div class="details">
+<div class="item"><div class="ico">☎</div><div><div class="label">Mobile</div><div class="value" id="phone"></div></div></div>
+<div class="item"><div class="ico">✉</div><div><div class="label">Official email</div><div class="value" id="email"></div></div></div>
+<div class="item"><div class="ico">◎</div><div><div class="label">Website</div><div class="value"><a href="https://www.tracexero.com" target="_blank" rel="noopener">www.tracexero.com</a></div></div></div>
+<div class="item"><div class="ico">⌖</div><div><div class="label">Office address</div><div class="value"><a id="map" href="#" target="_blank" rel="noopener"></a></div></div></div>
+</div>
+<a class="save" id="save" href="#">＋ &nbsp; Save Contact</a>
+</section>
+<footer class="foot">Digital visiting card · <strong>TraceXero</strong></footer>
+</main>
+<script>
+const DATA = {"people": [{"slug": "reetam", "name": "Reetam Chaudhury", "role": "Co-Founder & CTO", "phone": "+91 8979837960", "email": "reetam@tracexero.com"}, {"slug": "deependra", "name": "Deependra Singh Shekhawat", "role": "Co-Founder & CEO", "phone": "+91 7297049567", "email": "deependra@tracexero.com"}, {"slug": "kushal", "name": "Kushal Rathore", "role": "Co-Founder", "phone": "+91 6376127095", "email": "kushal@tracexero.com"}, {"slug": "supriya", "name": "Dr Supriya Tamta", "role": "Head of Products", "phone": "+91 7668942816", "email": "supriya@tracexero.com"}], "address": "B-36, Sector 67 Rd, Block B, Sector 67, Noida, Uttar Pradesh 201309"};
+const params = new URLSearchParams(location.search);
+const slug = (params.get("person") || "reetam").toLowerCase();
+const person = DATA.people.find(p => p.slug === slug) || DATA.people[0];
+const $ = id => document.getElementById(id);
+$("name").textContent = person.name;
+$("role").textContent = person.role;
+$("call").href = "tel:" + person.phone.replace(/\s/g,"");
+$("whatsapp").href = "https://wa.me/" + person.phone.replace(/\D/g,"");
+$("emailBtn").href = "mailto:" + person.email;
+$("phone").textContent = person.phone;
+$("email").textContent = person.email;
+$("map").textContent = DATA.address;
+$("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(DATA.address);
+const vcard = [
+"BEGIN:VCARD","VERSION:3.0","FN:"+person.name,
+"ORG:TraceXero","TITLE:"+person.role,"TEL;TYPE=CELL:"+person.phone,
+"EMAIL;TYPE=WORK:"+person.email,"URL:https://www.tracexero.com",
+"ADR;TYPE=WORK:;;B-36\\, Sector 67 Rd\\, Block B\\, Sector 67;Noida;Uttar Pradesh;201309;India",
+"END:VCARD"
+].join("\r\n");
+$("save").href = URL.createObjectURL(new Blob([vcard],{type:"text/vcard;charset=utf-8"}));
+$("save").download = person.slug + "-tracexero.vcf";
+$("directory").innerHTML = DATA.people.map(p => `<a href="?person=${encodeURIComponent(p.slug)}">${p.name.split(" ")[0]}</a>`).join("");
+document.title = person.name + " | TraceXero";
+</script>
+</body></html>
